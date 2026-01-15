@@ -9,9 +9,17 @@
     "dev": "react-router dev --host",
     "postinstall": "npm run cf-typegen",
     "preview": "npm run build && vite preview",
-    "typecheck": "npm run cf-typegen && react-router typegen && tsc -b"
+    "typecheck": "npm run cf-typegen && react-router typegen && tsc -b",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply todo-db --local",
+    "db:migrate:prod": "wrangler d1 migrations apply todo-db --remote",
+    "db:studio": "drizzle-kit studio",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
+    "drizzle-orm": "^0.45.1",
     "isbot": "^5.1.31",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
@@ -19,15 +27,18 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.13.5",
+    "@playwright/test": "^1.57.0",
     "@react-router/dev": "^7.10.0",
     "@tailwindcss/vite": "^4.1.13",
     "@types/node": "^22",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
+    "drizzle-kit": "^0.31.8",
     "tailwindcss": "^4.1.13",
     "typescript": "^5.9.2",
     "vite": "^7.1.7",
     "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^4.0.17",
     "wrangler": "^4.59.1"
   }
 }
