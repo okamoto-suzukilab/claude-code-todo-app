@@ -75,6 +75,10 @@ pnpm deploy           # Deploy to Cloudflare Workers
 - Always run `pnpm db:migrate` after pulling schema changes
 - IMPORTANT: D1 does not support all SQLite features (e.g., no `PRAGMA foreign_keys`)
 
+## Development Workflow
+
+- Run typecheck and lint after completing tasks and be sure they ALWAYS pass
+
 ## React Router v7 Patterns
 
 - Use `loader` for data fetching (runs on server)
